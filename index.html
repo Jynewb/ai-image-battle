@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI生图王座易主？Nano Banana 2 vs Seedream 5.0 Lite 测评</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --nano-gold: #d4a853; --seedream-purple: #8b5cf6; --bg-dark: #0a0a0f; --bg-card: rgba(255,255,255,0.05); --border-subtle: rgba(255,255,255,0.1); --text-primary: #fff; --text-secondary: rgba(255,255,255,0.6); --text-muted: rgba(255,255,255,0.4); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Noto Sans SC', sans-serif; background: var(--bg-dark); color: var(--text-primary); line-height: 1.7; min-height: 100vh; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        
+        /* Hero */
+        .hero { text-align: center; padding: 50px 0 30px; position: relative; }
+        .hero::before { content:''; position:absolute; top:-100px;left:50%;transform:translateX(-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(139,92,246,0.2),transparent 70%);pointer-events:none; }
+        .hero::after { content:''; position:absolute; bottom:-100px;right:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(212,168,83,0.15),transparent 70%);pointer-events:none; }
+        .hero-tag { display:inline-block; padding:8px 20px; background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:50px; font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-secondary); margin-bottom:25px; }
+        .hero-title { font-size:clamp(2.2rem,7vw,4rem); font-weight:700; line-height:1.15; margin-bottom:14px; background:linear-gradient(135deg,#fff 0%,var(--nano-gold) 50%,var(--seedream-purple) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .hero-subtitle { font-size:1.15rem; color:var(--text-secondary); font-weight:300; }
+        
+        /* Battle Cards */
+        .battle-section { display:flex; justify-content:center; align-items:stretch; gap:20px; margin:40px 0; flex-wrap:wrap; }
+        .battle-card { flex:1; min-width:280px; max-width:380px; padding:28px; background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:24px; text-align:center; transition:all 0.3s; position:relative; overflow:hidden; }
+        .battle-card::before { content:''; position:absolute; top:0;left:0;right:0;height:3px; }
+        .battle-card.nano::before { background:var(--nano-gold); }
+        .battle-card.seedream::before { background:var(--seedream-purple); }
+        .battle-card:hover { transform:translateY(-6px); border-color:rgba(255,255,255,0.2); box-shadow:0 20px 40px rgba(0,0,0,0.3); }
+        .card-icon { width:64px; height:64px; margin:0 auto 18px; }
+        .card-company { font-size:0.65rem; letter-spacing:0.18em; text-transform:uppercase; margin-bottom:6px; }
+        .nano .card-company { color:var(--nano-gold); }
+        .seedream .card-company { color:var(--seedream-purple); }
+        .card-name { font-size:1.6rem; font-weight:600; margin-bottom:6px; }
+        .card-desc { font-size:0.85rem; color:var(--text-muted); }
+        .card-price { margin-top:12px; padding-top:12px; border-top:1px solid var(--border-subtle); font-size:0.8rem; }
+        .nano .card-price { color:var(--nano-gold); }
+        .seedream .card-price { color:var(--seedream-purple); }
+        .vs-badge { width:56px; height:56px; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,var(--nano-gold),var(--seedream-purple)); border-radius:50%; font-weight:700; font-size:0.95rem; align-self:center; }
+
+        /* Dimensions Bar */
+        .dimensions-bar { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin:30px 0 50px; }
+        .dim-chip { padding:10px 18px; background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:50px; font-size:0.8rem; color:var(--text-secondary); transition:all 0.3s; }
+        .dim-chip:hover { border-color:rgba(255,255,255,0.3); color:var(--text-primary); }
+        .dim-chip.active { background:linear-gradient(135deg,var(--seedream-purple),var(--nano-gold)); border-color:transparent; color:#fff; }
+
+        /* Section */
+        .section { margin:35px 0; padding:28px; background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:20px; }
+        .section-header { display:flex; align-items:center; gap:14px; margin-bottom:22px; }
+        .section-number { min-width:32px; height:32px; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,var(--seedream-purple),var(--nano-gold)); border-radius:8px; font-weight:600; font-size:0.85rem; }
+        .section-title { font-size:1.25rem; font-weight:600; }
+        .section-content { color:var(--text-secondary); font-size:0.92rem; }
+        .section-content p { margin-bottom:12px; }
+        .section-content p:last-child { margin-bottom:0; }
+        
+        /* Test Item */
+        .test-item { margin:20px 0; padding:18px; background:rgba(0,0,0,0.2); border-radius:14px; border-left:3px solid var(--border-subtle); }
+        .test-item.nano-border { border-left-color:var(--nano-gold); }
+        .test-item.seedream-border { border-left-color:var(--seedream-purple); }
+        .test-item.both-border { border-left-color:var(--seedream-purple); }
+        .test-prompt { font-size:0.82rem; color:var(--text-muted); margin-bottom:8px; }
+        .test-prompt::before { content:'📝 '; }
+        .test-result { font-size:0.9rem; color:var(--text-secondary); }
+        
+        /* Result Badge */
+        .result-badge { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:50px; font-size:0.75rem; font-weight:500; margin-top:10px; }
+        .result-badge.nano { background:rgba(212,168,83,0.15); color:var(--nano-gold); }
+        .result-badge.seedream { background:rgba(139,92,246,0.15); color:var(--seedream-purple); }
+        .result-badge.tie { background:rgba(255,255,255,0.08); color:var(--text-muted); }
+
+        /* Winner Tags */
+        .winner-tag { color:var(--nano-gold); font-weight:600; }
+        .winner-tag-purple { color:var(--seedream-purple); font-weight:600; }
+
+        /* Summary */
+        .summary-section { background:linear-gradient(135deg,rgba(139,92,246,0.08),rgba(212,168,83,0.08)); border:1px solid rgba(139,92,246,0.15); }
+        .summary-grid { display:grid; grid-template-columns:1fr 1fr; gap:25px; margin-top:22px; }
+        @media(max-width:600px){ .summary-grid{grid-template-columns:1fr} .battle-section{flex-direction:column} .vs-badge{transform:rotate(90deg); align-self:center;} }
+        .summary-card { padding:22px; background:rgba(0,0,0,0.25); border-radius:16px; }
+        .summary-card h4 { font-size:1.05rem; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+        .summary-card.nano h4 { color:var(--nano-gold); }
+        .summary-card.seedream h4 { color:var(--seedream-purple); }
+        .summary-card ul { list-style:none; font-size:0.88rem; color:var(--text-secondary); }
+        .summary-card li { padding:7px 0; border-bottom:1px solid var(--border-subtle); }
+        .summary-card li:last-child { border-bottom:none; }
+        .summary-card li::before { content:'▸'; margin-right:10px; opacity:0.5; }
+
+        /* Conclusion */
+        .conclusion { text-align:center; padding:45px 30px; margin-top:40px; background:var(--bg-card); border-radius:24px; }
+        .conclusion-text { font-size:1.1rem; line-height:1.9; color:var(--text-secondary); max-width:650px; margin:0 auto; }
+        .conclusion-text strong { color:var(--text-primary); }
+        .conclusion-highlight { display:block; margin-top:20px; padding:18px; background:linear-gradient(135deg,rgba(139,92,246,0.1),rgba(212,168,83,0.1)); border-radius:12px; font-size:1rem; color:var(--text-primary); }
+
+        /* CTA */
+        .cta { text-align:center; padding:28px; background:var(--bg-card); border-radius:20px; margin-top:30px; }
+        .cta-text { font-size:0.95rem; color:var(--text-muted); margin-bottom:18px; }
+        .cta-buttons { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+        .cta-btn { padding:11px 28px; border-radius:50px; font-size:0.85rem; font-weight:500; text-decoration:none; transition:all 0.3s; }
+        .cta-btn.primary { background:linear-gradient(135deg,var(--seedream-purple),var(--nano-gold)); color:#fff; }
+        .cta-btn.secondary { background:transparent; border:1px solid var(--border-subtle); color:var(--text-secondary); }
+        .cta-btn:hover { transform:translateY(-2px); box-shadow:0 10px 25px rgba(0,0,0,0.3); }
+
+        /* Footer */
+        .footer { text-align:center; padding:35px 0; margin-top:45px; border-top:1px solid var(--border-subtle); }
+        .footer-brand { font-size:1.15rem; font-weight:600; margin-bottom:8px; }
+        .footer-tag { font-size:0.75rem; color:var(--text-muted); letter-spacing:0.1em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <span class="hero-tag">AI 生图工具测评</span>
+            <h1 class="hero-title">AI生图<br>是否王座易主？</h1>
+            <p class="hero-subtitle">Nano Banana 2 vs Seedream 5.0 Lite 全面对比</p>
+        </header>
+
+        <div class="battle-section">
+            <div class="battle-card nano">
+                <div class="card-icon"><svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="28" stroke="#d4a853" stroke-width="2"/><ellipse cx="30" cy="30" rx="18" ry="14" fill="#d4a853"/><ellipse cx="30" cy="26" rx="8" ry="6" fill="#1a1a1a"/><circle cx="22" cy="32" r="2" fill="#1a1a1a"/><circle cx="38" cy="32" r="2" fill="#1a1a1a"/></svg></div>
+                <div class="card-company">Google</div>
+                <div class="card-name">Nano Banana 2</div>
+                <div class="card-desc">Lite 轻量版</div>
+                <div class="card-price">$0.067 / 张</div>
+            </div>
+            <div class="vs-badge">VS</div>
+            <div class="battle-card seedream">
+                <div class="card-icon"><svg viewBox="0 0 60 60" fill="none"><rect x="5" y="12" width="50" height="36" rx="6" stroke="#8b5cf6" stroke-width="2"/><circle cx="30" cy="30" r="12" stroke="#8b5cf6" stroke-width="2"/><circle cx="30" cy="30" r="4" fill="#8b5cf6"/></svg></div>
+                <div class="card-company">字节跳动</div>
+                <div class="card-name">Seedream 5.0</div>
+                <div class="card-desc">Lite 轻量版</div>
+                <div class="card-price">性价比之选</div>
+            </div>
+        </div>
+
+        <div class="dimensions-bar">
+            <span class="dim-chip">🔗 联网搜索</span>
+            <span class="dim-chip">📋 指令遵循</span>
+            <span class="dim-chip">🧠 逻辑空间</span>
+            <span class="dim-chip">📝 文字理解</span>
+            <span class="dim-chip">🎨 画面表现</span>
+            <span class="dim-chip">🎬 电影感</span>
+            <span class="dim-chip">🖼️ 多图参考</span>
+        </div>
+
+        <!-- 联网搜索 -->
+        <div class="section">
+            <div class="section-header"><div class="section-number">1</div><h2 class="section-title">联网搜索</h2></div>
+            <div class="section-content">
+                <p>模型根据提示词自主判断是否搜索互联网内容，提升时效性。考察简中网络下的信息准确性。</p>
+                
+                <div class="test-item seedream-border">
+                    <div class="test-prompt">测试1：生成一个天气预报</div>
+                    <div class="test-result">两边出图都挺好看的，但 <span class="winner-tag">Banana 的日期好像出了点问题</span></div>
+                </div>
+
+                <div class="test-item seedream-border">
+                    <div class="test-prompt">测试2：最近"太平年"很火，测试人物关系理解</div>
+                    <div class="test-result">除了中文识别上略有瑕疵外，<span class="winner-tag">Nano Banana 2 的梳理还是挺不错的</span></div>
+                </div>
+
+                <div class="test-item seedream-border">
+                    <div class="test-prompt">测试3：2026年春季苹果发布会前瞻海报</div>
+                    <div class="test-result"><span class="winner-tag-purple">Seedream</span> 信息基本正确（发布会时间、产品前瞻），<span class="winner-tag">Banana 联网能力还是略逊一筹</span></div>
+                </div>
+
+                <div class="result-badge seedream">🏆 Seedream 简中网络信息更准</div>
+            </div>
+        </div>
+
+        <!-- 指令遵循 -->
+        <div class="section">
+            <div class="section-header"><div class="section-number">2</div><h2 class="section-title">指令遵循</h2></div>
+            <div class="section-content">
+                <p>考验模型对复杂指令的执行准确度，包括物体数量、位置关系、细节的还原能力。</p>
+                
+                <div class="test-item nano-border">
+                    <div class="test-prompt">测试提示词：暖黄色的灯光、7个瓶子、瓶子里装东西的顺序、烟囱的爱心</div>
+                    <div class="test-result">两边都是正确的</div>
+                </div>
+
+                <div class="test-item nano-border">
+                    <div class="test-prompt">测试：脚印</div>
+                    <div class="test-result"><span class="winner-tag-purple">Seedream</span> 有点犯迷糊，<span class="winner-tag">Banana 执行得很好</span></div>
+                </div>
+
+                <div class="test-item nano-border">
+                    <div class="test-prompt">测试：北斗七星</div>
+                    <div class="test-result"><span class="winner-tag">Banana 这边完全展示正确了</span></div>
+                </div>
+
+                <div class="result-badge nano">🏆 Banana 2 逻辑遵循更强</div>
+            </div>
+        </div>
+
+        <!-- 逻辑空间 -->
+        <div class="section">
+            <div class="section-header"><div class="section-number">3</div><h2 class="section-title">逻辑&空间</h2></div>
+            <div class="section-content">
+                <p>测试空间关系、动作因果、常识理解和物理推理能力。</p>
+                
+                <div class="test-item both-border">
+                    <div class="test-prompt">测试1：空间关系和动作因果（猫踢球）</div>
+                    <div class="test-result">两边出图都没毛病，<span class="winner-tag-purple">Seedream</span> 体现了猫踢球（抬手的动作），相对更精准</div>
+                </div>
+
+                <div class="test-item both-border">
+                    <div class="test-prompt">测试2：多条件约束推理（位置排列、颜色形状、并列逻辑）</div>
+                    <div class="test-result"><span class="result-badge tie">平手</span> 都没犯错误，手拿把掐~</div>
+                </div>
+
+                <div class="test-item both-border">
+                    <div class="test-prompt">测试3：常识问题 + 物理推理</div>
+                    <div class="test-result">两边理解能力都非常强，<span class="winner-tag-purple">Seedream</span> 水杯状态会更极限一些</div>
+                </div>
+
+                <div class="result-badge seedream">🏆 Seedream 物体状态表现稍领先</div>
+            </div>
+        </div>
+
+        <!-- 文字理解 -->
+        <div class="section">
+            <div class="section-header"><div class="section-number">4</div><h2 class="section-title">文字理解</h2></div>
+            <div class="section-content">
+                <p>中文表达对AI是地狱级难度，测试模型对中文的理解与生成能力。</p>
+                
+                <div class="test-item nano-border">
+                    <div class="test-prompt">测试：作文题中文生成</div>
+                    <div class="test-result"><span class="winner-tag">Nano Banana 2</span> 乍一眼看上去是很惊人的，跟Pro版比有很大进步，虽然还有很多乱码错字，但一眼看上去非常像那么回事<br><br><span class="winner-tag-purple">即梦</span> 就不那么理想了</div>
+                </div>
+
+                <div class="result-badge nano">🏆 Banana 2 中文进步显著</div>
+            </div>
+        </div>
+
+        <!-- 画面表现 -->
+        <div class="section">
+            <div class="section-header"><div class="section-number">5</div><h2 class="section-title">画面表现</h2></div>
+            <div class="section-content">
+                <p>精准提示词下的画面还原度，考察AI对"你想要什么"的理解。</p>
+                
+                <div class="test-item seedream-border">
+                    <div class="test-prompt">测试：精准提示词画面</div>
+                    <div class="test-result"><span class="winner-tag-purple">即梦</span> 对大场面真的是手拿把掐，低角度拍摄镜头和细节渲染很知道你想看的是什么</div>
+                </div>
+
+                <div class="result-badge seedream">🏆 即梦大场面表现更强</div>
+            </div>
+        </div>
+
+        <!-- 电影感 -->
+        <div class="section">
+            <div class="section-header"><div class="section-number">6</div><h2 class="section-title">电影感</h2></div>
+            <div class="section-content">
+                <p>电影级人物画面，考察氛围感、空间感、光影表现。</p>
+                
+                <div class="test-item both-border">
+                    <div class="test-prompt">测试：电影级人物画面</div>
+                    <div class="test-result">两边氛围感都很足，各有千秋。<span class="winner-tag-purple">即梦</span> 空间感好像次了一点，有点AI味；<span class="winner-tag">Banana</span> 把左右手直接搞错了</div>
+                </div>
+
+                <div class="result-badge tie">各有千秋</div>
+            </div>
+        </div>
+
+        <!-- 多图参考 -->
+        <div class="section">
+            <div class="section-header"><div class="section-number">7</div><h2 class="section-title">多图参考</h2></div>
+            <div class="section-content">
+                <p>给到多张产品图，测试模型的多图合成能力。</p>
+                
+                <div class="test-item nano-border">
+                    <div class="test-prompt">测试：多产品图合成</div>
+                    <div class="test-result"><span class="winner-tag-purple">即梦</span> 只能给6张图<br><span class="winner-tag">Banana</span> 可以给更多图，但比Pro版降智很多</div>
+                </div>
+
+                <div class="result-badge nano">🏆 Banana 可处理更多图片</div>
+            </div>
+        </div>
+
+        <!-- 总结 -->
+        <div class="section summary-section">
+            <div class="section-header"><div class="section-number">📊</div><h2 class="section-title">总结</h2></div>
+            <div class="summary-grid">
+                <div class="summary-card nano">
+                    <h4>🌟 Nano Banana 2 优势</h4>
+                    <ul>
+                        <li>逻辑严谨、指令执行准</li>
+                        <li>细节可控、稳定</li>
+                        <li>中文理解进步大</li>
+                        <li>可处理更多参考图</li>
+                    </ul>
+                </div>
+                <div class="summary-card seedream">
+                    <h4>🌟 Seedream 5.0 优势</h4>
+                    <ul>
+                        <li>视觉呈现惊艳</li>
+                        <li>物体塑造能力强</li>
+                        <li>大场面营造一流</li>
+                        <li>简中网络信息准</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="conclusion">
+            <p class="conclusion-text">
+                <strong>没有绝对的强弱之分，只是优势赛道不同。</strong>
+                <span class="conclusion-highlight">
+                    国产模型正以肉眼可见的速度迭代进步，多点开花、各有所长，<br>整体实力正在快速逼近甚至超越国际水平。
+                </span>
+            </p>
+        </div>
+
+        <div class="cta">
+            <p class="cta-text">点好收藏关注赞，超详细测评，一探究竟！</p>
+            <div class="cta-buttons">
+                <a href="#" class="cta-btn primary">关注我们</a>
+                <a href="#" class="cta-btn secondary">查看更多测评</a>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-brand">阿悦很严格</div>
+            <div class="footer-tag">AI 生图工具测评 · 2026年3月</div>
+        </footer>
+    </div>
+</body>
+</html>
